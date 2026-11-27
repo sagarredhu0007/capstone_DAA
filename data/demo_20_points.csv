@@ -1,0 +1,21 @@
+id,name,x,y,is_depot
+D0,Central Depot,50.0,50.0,1
+C1,Customer 1,63.94,2.5,0
+C2,Customer 2,27.5,22.32,0
+C3,Customer 3,73.65,67.67,0
+C4,Customer 4,89.22,8.69,0
+C5,Customer 5,42.19,2.98,0
+C6,Customer 6,21.86,50.54,0
+C7,Customer 7,2.65,19.88,0
+C8,Customer 8,64.99,54.49,0
+C9,Customer 9,22.04,58.93,0
+C10,Customer 10,80.94,0.65,0
+C11,Customer 11,80.58,69.81,0
+C12,Customer 12,34.03,15.55,0
+C13,Customer 13,95.72,33.66,0
+C14,Customer 14,9.27,9.67,0
+C15,Customer 15,84.75,60.37,0
+C16,Customer 16,80.71,72.97,0
+C17,Customer 17,53.62,97.31,0
+C18,Customer 18,37.85,55.2,0
+C19,Customer 19,82.94,61.85,0

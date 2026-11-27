@@ -1,0 +1,16 @@
+source,destination,minutes
+D0,C10,5
+D0,C7,14
+C1,C3,13
+C1,C8,9
+C2,C3,13
+C2,C11,14
+C2,C4,31
+C2,C6,24
+C3,C10,2
+C4,C5,3
+C4,C9,30
+C5,C8,10
+C6,C8,6
+C7,C9,10
+C8,C10,20

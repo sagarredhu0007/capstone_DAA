@@ -1,0 +1,13 @@
+id,name,x,y,is_depot
+D0,Central Depot,50.0,50.0,1
+C1,Customer 1,32.38,15.08,0
+C2,Customer 2,65.09,7.24,0
+C3,Customer 3,53.59,36.57,0
+C4,Customer 4,5.8,50.74,0
+C5,Customer 5,3.75,43.36,0
+C6,Customer 6,6.99,9.07,0
+C7,Customer 7,42.45,82.69,0
+C8,Customer 8,12.38,22.32,0
+C9,Customer 9,62.74,94.77,0
+C10,Customer 10,57.71,39.67,0
+C11,Customer 11,97.63,4.66,0

@@ -1,0 +1,110 @@
+
+==============================================================================
+  MINI-COURIER PLANNER  --  K.R. Mangalam University, DAA Capstone
+==============================================================================
+  source : dataset 'demo_20' from data/
+  config : capacity=40.0kg  2opt=on  depot=D0
+  City graph   : 20 points, 26 roads
+  Parcels      : 40 waiting at the depot
+  Van capacity : 40.0 kg
+
+PHASE 2a  PARCEL PRIORITISATION  (merge sort, O(n log n))
+------------------------------------------------------------------------------
+#   Parcel  Dest  Deadline  Prio  Weight  Value
+--  ------  ----  --------  ----  ------  -----
+1   P026    C1    1.3h      5     9.8     560  
+2   P031    C17   1.4h      3     9.0     294  
+3   P034    C19   1.5h      3     3.3     240  
+4   P012    C18   2.0h      4     10.2    471  
+5   P007    C14   2.0h      2     1.5     63   
+6   P027    C7    2.1h      3     11.6    706  
+7   P002    C2    2.4h      2     2.4     172  
+8   P021    C19   2.4h      1     1.3     115  
+9   P020    C11   2.5h      5     0.6     46   
+10  P025    C15   2.6h      5     2.1     134  
+  ... 30 more parcels, same order
+
+PHASE 2b  TRIP PACKING  (0/1 knapsack DP, O(n*C))
+------------------------------------------------------------------------------
+  DP optimum   : Loaded 12 parcels [P034, P027, P002, P021, P020, P025, P036, P005, P035, P039, P040, P037] | value=Rs.2684 | weight=40.0/40.0 kg
+  Greedy (v/w) : Loaded 14 parcels [P037, P040, P021, P020, P034, P002, P024, P005, P025, P035, P039, P027, P033, P007] | value=Rs.2610 | weight=38.9/40.0 kg
+  -> DP is better by Rs.74
+  Capacity use : 100.0%
+
+  DP table evidence (first parcels x first capacities):
+      capacity ->          c=29kg          c=30kg          c=31kg          c=32kg          c=33kg          c=34kg          c=35kg          c=36kg          c=37kg          c=38kg          c=39kg          c=40kg
+   P026 (w=9.8kg,             560             560             560             560             560             560             560             560             560             560             560             560
+   P031 (w=9.0kg,             854             854             854             854             854             854             854             854             854             854             854             854
+   P034 (w=3.3kg,            1094            1094            1094            1094            1094            1094            1094            1094            1094            1094            1094            1094
+   P012 (w=10.2kg            1325            1325            1325            1325            1565            1565            1565            1565            1565            1565            1565            1565
+   P007 (w=1.5kg,            1334            1334            1388            1388            1565            1628            1628            1628            1628            1628            1628            1628
+       FINAL dp[]            2023            2073            2136            2207            2269            2338            2389            2439            2514            2550            2610            2684
+
+PHASE 3  ROUTE MAKER  (Dijkstra + nearest neighbour + 2-opt)
+------------------------------------------------------------------------------
+  Stops to visit (10): C11, C14, C15, C17, C19, C2, C3, C5, C7, C9
+
+  Dijkstra: fastest road from depot to each stop
+Stop  Time    Shortest road            
+----  ------  -------------------------
+C11   17 min  D0->C8->C3->C11          
+C14   38 min  D0->C18->C9->C2->C14     
+C15   22 min  D0->C8->C3->C11->C19->C15
+C17   29 min  D0->C8->C3->C17          
+C19   20 min  D0->C8->C3->C11->C19     
+C2    29 min  D0->C18->C9->C2          
+C3    14 min  D0->C8->C3               
+C5    34 min  D0->C8->C12->C5          
+
+  Delivery route (10 stops, 156 min total):
+   D0 -> C9 -> C2 -> C14 -> C7 -> C5 -> C11 -> C19 -> C15 -> C3 -> C17 -> D0
+
+  Leg-by-leg:
+Leg  Hop       Travel  Road taken                  
+---  --------  ------  ----------------------------
+1    D0->C9    13 min  D0 -> C18 -> C9             
+2    C9->C2    16 min  C9 -> C2                    
+3    C2->C14   9 min   C2 -> C14                   
+4    C14->C7   5 min   C14 -> C7                   
+5    C7->C5    24 min  C7 -> C14 -> C2 -> C12 -> C5
+6    C5->C11   32 min  C5 -> C11                   
+7    C11->C19  3 min   C11 -> C19                  
+8    C19->C15  2 min   C19 -> C15                  
+9    C15->C3   8 min   C15 -> C19 -> C11 -> C3     
+10   C3->C17   15 min  C3 -> C17                   
+11   C17->D0   29 min  C17 -> C3 -> C8 -> D0       
+
+DELIVERY FEASIBILITY  (ETA vs promised deadline)
+------------------------------------------------------------------------------
+Parcel  Stop  Prio  Deadline  ETA    Clock  Status 
+------  ----  ----  --------  -----  -----  -------
+P035    C9    P2    5.4h      0.22h  09:13  on time
+P002    C2    P2    2.4h      0.48h  09:29  on time
+P005    C14   P4    4.5h      0.63h  09:38  on time
+P027    C7    P3    2.1h      0.72h  09:43  on time
+P037    C7    P1    7.5h      0.72h  09:43  on time
+P040    C5    P1    7.1h      1.12h  10:07  on time
+P020    C11   P5    2.5h      1.65h  10:39  on time
+P034    C19   P3    1.5h      1.70h  10:42  LATE   
+P021    C19   P1    2.4h      1.70h  10:42  on time
+P025    C15   P5    2.6h      1.73h  10:44  on time
+P036    C3    P5    4.0h      1.87h  10:52  on time
+P039    C17   P3    5.6h      2.12h  11:07  on time
+
+  11 on time / 1 late
+
+PHASE 4  RUNTIME FOR THIS RUN
+------------------------------------------------------------------------------
+Stage            Time       
+---------------  -----------
+sort                0.049 ms
+knapsack            0.903 ms
+knapsack greedy     0.014 ms
+route               0.218 ms
+road expansion      0.159 ms
+  total pipeline: 1.344 ms
+
+==============================================================================
+  done. Run `python performance.py` for the full benchmark.
+==============================================================================
+[finished in 0.01s]

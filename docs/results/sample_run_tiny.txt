@@ -1,0 +1,86 @@
+
+==============================================================================
+  MINI-COURIER PLANNER  --  K.R. Mangalam University, DAA Capstone
+==============================================================================
+  source : dataset 'tiny_6' from data/
+  config : capacity=20.0kg  2opt=on  depot=D0
+  City graph   : 6 points, 7 roads
+  Parcels      : 8 waiting at the depot
+  Van capacity : 20.0 kg
+
+PHASE 2a  PARCEL PRIORITISATION  (merge sort, O(n log n))
+------------------------------------------------------------------------------
+#  Parcel  Dest  Deadline  Prio  Weight  Value
+-  ------  ----  --------  ----  ------  -----
+1  P008    C1    1.6h      3     10.7    615  
+2  P004    C3    2.2h      5     5.3     324  
+3  P002    C4    2.4h      3     11.6    661  
+4  P007    C5    3.7h      2     10.3    491  
+5  P003    C1    5.9h      5     6.9     293  
+6  P006    C5    6.5h      3     4.0     255  
+7  P005    C2    7.1h      3     1.9     143  
+8  P001    C2    7.1h      2     0.8     49   
+
+PHASE 2b  TRIP PACKING  (0/1 knapsack DP, O(n*C))
+------------------------------------------------------------------------------
+  DP optimum   : Loaded 3 parcels [P008, P004, P006] | value=Rs.1194 | weight=20.0/20.0 kg
+  Greedy (v/w) : Loaded 5 parcels [P005, P006, P001, P004, P003] | value=Rs.1064 | weight=18.9/20.0 kg
+  -> DP is better by Rs.130
+  Capacity use : 100.0%
+
+  DP table evidence (first parcels x first capacities):
+      capacity ->           c=9kg          c=10kg          c=11kg          c=12kg          c=13kg          c=14kg          c=15kg          c=16kg          c=17kg          c=18kg          c=19kg          c=20kg
+   P008 (w=10.7kg               0               0             615             615             615             615             615             615             615             615             615             615
+   P004 (w=5.3kg,             324             324             615             615             615             615             615             939             939             939             939             939
+   P002 (w=11.6kg             324             324             615             661             661             661             661             939             985             985             985             985
+   P007 (w=10.3kg             324             324             615             661             661             661             661             939             985             985             985             985
+   P003 (w=6.9kg,             324             324             615             661             661             661             661             939             985             985             985             985
+       FINAL dp[]             516             579             628             771             771             807             870             939            1013            1082            1131            1194
+
+PHASE 3  ROUTE MAKER  (Dijkstra + nearest neighbour + 2-opt)
+------------------------------------------------------------------------------
+  Stops to visit (3): C1, C3, C5
+
+  Dijkstra: fastest road from depot to each stop
+Stop  Time    Shortest road
+----  ------  -------------
+C1    21 min  D0->C1       
+C3    2 min   D0->C3       
+C5    26 min  D0->C3->C5   
+
+  Delivery route (3 stops, 94 min total):
+   D0 -> C1 -> C3 -> C5 -> D0
+
+  Leg-by-leg:
+Leg  Hop     Travel  Road taken    
+---  ------  ------  --------------
+1    D0->C1  21 min  D0 -> C1      
+2    C1->C3  23 min  C1 -> D0 -> C3
+3    C3->C5  24 min  C3 -> C5      
+4    C5->D0  26 min  C5 -> C3 -> D0
+
+DELIVERY FEASIBILITY  (ETA vs promised deadline)
+------------------------------------------------------------------------------
+Parcel  Stop  Prio  Deadline  ETA    Clock  Status 
+------  ----  ----  --------  -----  -----  -------
+P008    C1    P3    1.6h      0.35h  09:21  on time
+P004    C3    P5    2.2h      0.73h  09:44  on time
+P006    C5    P3    6.5h      1.13h  10:08  on time
+
+  3 on time / 0 late
+
+PHASE 4  RUNTIME FOR THIS RUN
+------------------------------------------------------------------------------
+Stage            Time       
+---------------  -----------
+sort                0.014 ms
+knapsack            0.097 ms
+knapsack greedy     0.008 ms
+route               0.057 ms
+road expansion      0.022 ms
+  total pipeline: 0.198 ms
+
+==============================================================================
+  done. Run `python performance.py` for the full benchmark.
+==============================================================================
+[finished in 0.00s]

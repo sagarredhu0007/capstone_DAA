@@ -1,0 +1,67 @@
+====================================================================
+  MINI-COURIER PLANNER -- CORRECTNESS TEST SUITE
+====================================================================
+
+SORTING
+  [PASS] merge sort output is ordered
+  [PASS] merge sort keeps every parcel
+  [PASS] merge sort matches Python's sorted()
+  [PASS] insertion sort agrees with merge sort
+  [PASS] stability helper validates equal-deadline groups
+  [PASS] stable sort keeps P1 before P2 on the shared 2.0h deadline
+  [PASS] production rule puts premium P2 ahead of P1 on the same deadline
+  [PASS] re-sorting a sorted list is idempotent
+
+KNAPSACK
+  [PASS] DP value equals brute-force optimum  -- DP=Rs.750 BF=Rs.750
+  [PASS] DP selection respects capacity  -- 9.5/10.0 kg
+  [PASS] DP never worse than greedy
+  [PASS] random instance #0 matches brute force
+  [PASS] random instance #1 matches brute force
+  [PASS] random instance #2 matches brute force
+  [PASS] random instance #3 matches brute force
+  [PASS] random instance #4 matches brute force
+  [PASS] empty parcel list -> empty packing
+  [PASS] zero capacity -> nothing loaded
+  [PASS] nothing fits -> nothing loaded
+
+SHORTEST PATHS
+  [PASS] all city nodes reachable from depot  -- 12 nodes
+  [PASS] distance to source is zero
+  [PASS] triangle inequality holds on every edge
+  [PASS] path endpoints are correct
+  [PASS] path length equals Dijkstra distance
+  [PASS] all-pairs matrix is symmetric for an undirected graph
+
+ROUTE MAKER
+  [PASS] tour starts and ends at the depot
+  [PASS] tour visits every stop exactly once
+  [PASS] nearest-neighbour length matches reported length
+  [PASS] 2-opt tour is never longer than the raw NN tour  -- 204 -> 162 min
+  [PASS] 2-opt preserves the stop set
+  [PASS] 2-opt reported length matches the tour
+  [PASS] build_route legs cover the whole tour
+  [PASS] leg minutes sum to total length
+  [PASS] no stops -> no travel
+
+END-TO-END PIPELINE
+  [PASS] pipeline returns a sorted list
+  [PASS] packing is within capacity
+  [PASS] route starts at depot
+  [PASS] route ends at depot
+  [PASS] every delivered stop appears in the route
+  [PASS] DP >= greedy on the real dataset  -- +Rs.74
+  [PASS] ETA check produced one row per loaded parcel
+  [PASS] every stage reported a timing
+  [PASS] empty parcel list -> empty route
+
+DATASET I/O
+  [PASS] point count survives a save/load round trip
+  [PASS] edge count survives a save/load round trip
+  [PASS] parcel count survives a save/load round trip
+  [PASS] parcel ids survive a save/load round trip
+  [PASS] reloaded graph gives identical shortest paths
+
+====================================================================
+  ALL CHECKS PASSED
+====================================================================
